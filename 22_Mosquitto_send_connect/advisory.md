@@ -177,8 +177,8 @@ caller that bypasses `mosquitto_new()` validation cannot reach the truncation.
 
 ## Evidence inventory
 
-- `/opt/work/artifacts/R63/r63-clientid/poc_clientid_trunc.c` — minimal PoC
-- `/opt/work/artifacts/R63/r63-clientid/captured.bin` — 65554-byte CONNECT capture, SHA256 `a057acfe57506665f081fc6817186e0a578ef55347e993a1f0186a6c04cb1333`
-- `/opt/work/artifacts/R63/r63-clientid/valgrind_clientid.log` — vulnerable build, 1 error
-- `/opt/work/artifacts/R63/r63-clientid/valgrind_clientid_patched2.log` — patched build, 0 errors
-- `/opt/work/artifacts/R63/r63-clientid/poc_password_trunc.c`, `valgrind.log`, `valgrind_patched.log` — corroborating evidence for the parallel password path (excluded: covered by issue #3582)
+- `pocs/poc_clientid_trunc.c` — minimal PoC
+- `pocs/captured.bin` — 65554-byte CONNECT capture, SHA256 `a057acfe57506665f081fc6817186e0a578ef55347e993a1f0186a6c04cb1333`
+- `evidence/valgrind_clientid.log` — vulnerable build, 1 error
+- `evidence/valgrind_clientid_patched2.log` — patched build, 0 errors
+- `poc_password_trunc.c`, `valgrind.log`, `valgrind_patched.log` (not included here) — corroborating evidence for the parallel password path (excluded: covered by issue #3582)

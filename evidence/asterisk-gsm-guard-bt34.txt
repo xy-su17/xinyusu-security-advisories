@@ -1,0 +1,8 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff7fafb53 in gsm_decode () from /lib/x86_64-linux-gnu/libgsm.so.1
+#0  0x00007ffff7fafb53 in gsm_decode () from /lib/x86_64-linux-gnu/libgsm.so.1
+#1  0x00005555555578bd in gsmtolin_framein (pvt=0x7fffffffe9f0, f=0x7fffffffe9e0) at gsm_guard_pre.c:59
+#2  0x0000555555557b9f in main (argc=2, argv=0x7fffffffeb48) at gsm_guard_pre.c:107

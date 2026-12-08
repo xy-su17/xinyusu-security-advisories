@@ -1,0 +1,21 @@
+From: Xinyu.Su <xinyu.su@zut.edu.cn>
+Subject: [PATCH] codec_gsm: Fix out-of-bounds read on non-frame-aligned payloads
+
+---
+ codecs/codec_gsm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/codecs/codec_gsm.c b/codecs/codec_gsm.c
+--- a/codecs/codec_gsm.c
++++ b/codecs/codec_gsm.c
+@@ -78,7 +78,7 @@ static int gsmtolin_framein(struct ast_trans_pvt *pvt, struct ast_frame *f)
+ 	int flen = (f->datalen % MSGSM_FRAME_LEN == 0) ?
+ 		MSGSM_FRAME_LEN : GSM_FRAME_LEN;
+ 
+-	for (x=0; x < f->datalen; x += flen) {
++	for (x = 0; x + flen <= f->datalen; x += flen) {
+ 		unsigned char data[2 * GSM_FRAME_LEN];
+ 		unsigned char *src;
+ 		int len;
+-- 
+2.43.0

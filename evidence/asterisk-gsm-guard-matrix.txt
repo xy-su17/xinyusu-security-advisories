@@ -1,0 +1,20 @@
+R38 GSM guard-page A/B matrix (cyclic valid-frame fill)
+PRE: Asterisk 24.0.0 codec_gsm.c loop condition: x < datalen
+POST: complete-frame-only loop condition: x + flen <= datalen
+
+LEN      PRE_RC   POST_RC 
+1        139      0       
+16       139      0       
+32       139      0       
+33       0        0       
+34       139      0       
+64       139      0       
+65       0        0       
+66       0        0       
+98       139      0       
+99       0        0       
+100      139      0       
+128      139      0       
+129      139      0       
+130      0        0       
+131      139      0       

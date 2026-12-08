@@ -1,0 +1,91 @@
+=================================================================
+==584889==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x511000015120 at pc 0x62a95d60d256 bp 0x7cb6435ffa30 sp 0x7cb6435ff1f0
+READ of size 256 at 0x511000015120 thread T5
+    #0 0x62a95d60d255 in __asan_memcpy (SRC/ffmpeg/ffmpeg_g+0x112b255) (BuildId: 137a48b9770793f2a5ca93aca26c51896cfcba51)
+    #1 0x62a95d94ac3e in drc_channel SRC/ffmpeg/libavfilter/af_adrc.c:331:5
+    #2 0x62a95d94ac3e in drc_channels SRC/ffmpeg/libavfilter/af_adrc.c:356:9
+    #3 0x62a95d8ed6bf in worker_func SRC/ffmpeg/libavfilter/pthread.c:48:15
+    #4 0x62a95e5af61b in run_jobs SRC/ffmpeg/libavutil/slicethread.c:75:15
+    #5 0x62a95e5addf1 in thread_worker SRC/ffmpeg/libavutil/slicethread.c:105:13
+    #6 0x62a95d60ce8c in asan_thread_start(void*) asan_interceptors.cpp.o
+    #7 0x7cb64a89cb63 in start_thread nptl/pthread_create.c:447:8
+    #8 0x7cb64a929e8b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+0x511000015120 is located 0 bytes after 160-byte region [0x511000015080,0x511000015120)
+allocated by thread T2 (af#0:0) here:
+    #0 0x62a95d60fe8b in posix_memalign (SRC/ffmpeg/ffmpeg_g+0x112de8b) (BuildId: 137a48b9770793f2a5ca93aca26c51896cfcba51)
+    #1 0x62a95e4a6fe1 in av_malloc SRC/ffmpeg/libavutil/mem.c:207:9
+    #2 0x62a95e418c72 in av_buffer_alloc SRC/ffmpeg/libavutil/buffer.c:83:12
+    #3 0x62a95e418c72 in av_buffer_allocz SRC/ffmpeg/libavutil/buffer.c:96:24
+    #4 0x62a95e41d9d3 in pool_alloc_buffer SRC/ffmpeg/libavutil/buffer.c:375:26
+    #5 0x62a95e41d9d3 in av_buffer_pool_get SRC/ffmpeg/libavutil/buffer.c:421:15
+    #6 0x62a95e7c332d in ff_frame_pool_get SRC/ffmpeg/libavutil/framepool.c:190:29
+    #7 0x62a95d9adf78 in ff_default_get_audio_buffer SRC/ffmpeg/libavfilter/audio.c:57:13
+    #8 0x62a95d85b766 in take_samples SRC/ffmpeg/libavfilter/avfilter.c:1173:11
+    #9 0x62a95d85b766 in ff_inlink_consume_samples SRC/ffmpeg/libavfilter/avfilter.c:1560:11
+    #10 0x62a95d94552f in activate SRC/ffmpeg/libavfilter/af_adrc.c:410:11
+    #11 0x62a95d8561ea in ff_filter_activate SRC/ffmpeg/libavfilter/avfilter.c:1468:26
+    #12 0x62a95d8acecf in push_frame SRC/ffmpeg/libavfilter/buffersrc.c:212:15
+    #13 0x62a95d8acecf in av_buffersrc_close SRC/ffmpeg/libavfilter/buffersrc.c:318:47
+    #14 0x62a95d6d350e in send_eof SRC/ffmpeg/fftools/ffmpeg_filter.c:3180:15
+    #15 0x62a95d6d350e in filter_thread SRC/ffmpeg/fftools/ffmpeg_filter.c:3578:19
+    #16 0x62a95d7a5b1d in task_wrapper SRC/ffmpeg/fftools/ffmpeg_sched.c:2723:11
+    #17 0x62a95d60ce8c in asan_thread_start(void*) asan_interceptors.cpp.o
+
+Thread T5 created by T2 (af#0:0) here:
+    #0 0x62a95d5f4d15 in pthread_create (SRC/ffmpeg/ffmpeg_g+0x1112d15) (BuildId: 137a48b9770793f2a5ca93aca26c51896cfcba51)
+    #1 0x62a95d552939 in avpriv_slicethread_create2 SRC/ffmpeg/libavutil/slicethread.c:189:19
+    #2 0x62a95d8ec887 in thread_init_internal SRC/ffmpeg/libavfilter/pthread.c:77:18
+    #3 0x62a95d8ec887 in ff_graph_thread_init SRC/ffmpeg/libavfilter/pthread.c:97:11
+    #4 0x62a95d865019 in avfilter_graph_alloc_filter SRC/ffmpeg/libavfilter/avfiltergraph.c:200:23
+    #5 0x62a95d8e0a9c in avfilter_graph_segment_create_filters SRC/ffmpeg/libavfilter/graphparser.c:553:25
+    #6 0x62a95d6cf28a in graph_parse SRC/ffmpeg/fftools/ffmpeg_filter.c:608:11
+    #7 0x62a95d6e32d3 in configure_filtergraph SRC/ffmpeg/fftools/ffmpeg_filter.c:2245:11
+    #8 0x62a95d6f0076 in send_frame SRC/ffmpeg/fftools/ffmpeg_filter.c:3380:15
+    #9 0x62a95d6d303e in filter_thread SRC/ffmpeg/fftools/ffmpeg_filter.c:3575:23
+    #10 0x62a95d7a5b1d in task_wrapper SRC/ffmpeg/fftools/ffmpeg_sched.c:2723:11
+    #11 0x62a95d60ce8c in asan_thread_start(void*) asan_interceptors.cpp.o
+
+Thread T2 (af#0:0) created by T0 here:
+    #0 0x62a95d5f4d15 in pthread_create (SRC/ffmpeg/ffmpeg_g+0x1112d15) (BuildId: 137a48b9770793f2a5ca93aca26c51896cfcba51)
+    #1 0x62a95d79227f in task_start SRC/ffmpeg/fftools/ffmpeg_sched.c:415:11
+    #2 0x62a95d79140d in sch_start SRC/ffmpeg/fftools/ffmpeg_sched.c:1773:15
+    #3 0x62a95d839d2e in transcode SRC/ffmpeg/fftools/ffmpeg.c:910:11
+    #4 0x62a95d839d2e in main SRC/ffmpeg/fftools/ffmpeg.c:1045:11
+    #5 0x7cb64a82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7cb64a82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x62a95d574554 in _start (SRC/ffmpeg/ffmpeg_g+0x1092554) (BuildId: 137a48b9770793f2a5ca93aca26c51896cfcba51)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (SRC/ffmpeg/ffmpeg_g+0x112b255) (BuildId: 137a48b9770793f2a5ca93aca26c51896cfcba51) in __asan_memcpy
+Shadow bytes around the buggy address:
+  0x511000014e80: 00 fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x511000014f00: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x511000014f80: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
+  0x511000015000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x511000015080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x511000015100: 00 00 00 00[fa]fa fa fa fa fa fa fa fa fa fa fa
+  0x511000015180: fa fa fa fa fa fa fa fa 00 00 00 00 00 00 00 00
+  0x511000015200: 00 00 00 00 00 00 00 00 00 00 00 00 fa fa fa fa
+  0x511000015280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x511000015300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x511000015380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==584889==ABORTING

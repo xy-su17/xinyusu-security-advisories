@@ -1,0 +1,68 @@
+R37 evidence summary
+====================
+
+Target source
+-------------
+WORK/work/asterisk-24.0.0/addons/ooh323c/src/ooq931.c
+sha256 e5bab5c5ce3278f4a1921826a4b6cc7b83d711357fedfe8b8b313a1a31f3de90
+
+Harness
+-------
+WORK/work/ast_harness/src/harness_trace.c
+WORK/work/ast_harness/src/ooq931.c
+WORK/work/ast_harness/src/memheap.c
+WORK/work/ast_harness/src/dlist.c
+WORK/work/ast_harness/src/q931_main.c
+
+Build (non-instrumented plain binary):
+  cd WORK/work/ast_harness/src
+  clang -O0 -g -w -I../stub -I. -o ../q931_plain \
+    harness_trace.c ooq931.c memheap.c dlist.c q931_main.c
+
+Minimal trigger
+---------------
+  xxd -p trigger_len01.bin
+  08020000052801
+
+Non-instrumented results
+------------------------
+  ./q931_plain baseline_no_ie.bin       -> rc=0
+  ./q931_plain baseline_valid.bin       -> rc=0
+  ./q931_plain trigger_len01.bin        -> SIGABRT/SIGSEGV
+  ./q931_plain trigger_len02.bin        -> SIGSEGV
+  ./q931_plain trigger_lenff.bin        -> SIGSEGV
+
+ASan results (allocator_may_return_null=1)
+------------------------------------------
+  trigger_len01: ERROR: AddressSanitizer: negative-size-param: (size=-1)
+                 in __asan_memcpy, called from ooQ931Decode line ~208
+  trigger_len02: ERROR: AddressSanitizer: negative-size-param
+                 in __asan_memset, called from memHeapAllocZ
+  trigger_lenff: ERROR: AddressSanitizer: SEGV on unknown address
+                 0x00009fff7fe0 in printf_common -> ooTrace -> ooq931.c:205
+
+Length sweep
+------------
+  lengths 1..31, 31 inputs:
+    unmodified parser:   31/31 abnormal termination
+    immediate-return patch: 0/31 abnormal termination
+
+Suggested patch
+---------------
+  --- a/addons/ooh323c/src/ooq931.c
+  +++ b/addons/ooh323c/src/ooq931.c
+  @@ -147,8 +147,7 @@
+           else if (offset + len > length) {
+              alen = 0;
+  -           len = -len;
+  -           rv = Q931_E_INVLENGTH;
+  +           return Q931_E_INVLENGTH;
+           }
+           else alen = len;
+
+  Also change the Display IE error log format from %n to %d.
+
+Scope
+-----
+Only local source/build/harness on authorized server RESEARCH-HOST.
+No external scanning and no PoC transmission.

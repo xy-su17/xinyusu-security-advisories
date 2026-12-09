@@ -1,0 +1,15 @@
+--- a/c/src/sasl/sasl.c
++++ b/c/src/sasl/sasl.c
+@@ -913,6 +913,12 @@
+   pn_bytes_t recv;
+ 
+   pn_amqp_decode_sasl_init(payload, &mech, &recv);
++  if (mech.start == NULL || mech.size == 0) {
++    pnx_sasl_error(transport, "Malformed sasl-init mechanism", "amqp:decode-error");
++    sasl->outcome = PN_SASL_AUTH;
++    pnx_sasl_set_desired_state(transport, SASL_POSTED_OUTCOME);
++    return 0;
++  }
+   sasl->selected_mechanism = pn_stringn(mech.start, mech.size);
+ 
+   // We need to filter out a supplied mech in in the inclusion list

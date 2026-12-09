@@ -1,0 +1,11 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1434332969
+INFO: Loaded 1 modules   (181873 inline 8-bit counters): 181873 [0x5646ed23db68, 0x5646ed26a1d9), 
+INFO: Loaded 1 PC tables (181873 PCs): 181873 [0x5646ed26a1e0,0x5646ed5308f0), 
+./tools/target_dec_vvc_fuzzer: Running 1 inputs 1 time(s) each.
+Running: ../artifacts-dec-vvc/ibc/vvc-oob-read.bin
+Executed ../artifacts-dec-vvc/ibc/vvc-oob-read.bin in 13 ms
+***
+*** NOTE: fuzzing was not performed, you have only
+***       executed the target code on a fixed set of inputs.
+***

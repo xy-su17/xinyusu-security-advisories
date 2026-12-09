@@ -287,6 +287,22 @@ string encodings, with and without initial response) still negotiate correctly.
 
 Not an already-fixed issue.
 
+### Distinction from the 2026-10-29 Apache advisories
+
+Apache published four Qpid Proton C advisories on 2026-10-29, all affecting
+versions **through 0.40.0** and fixed in 0.41.1. This report was reproduced on
+**0.41.1 itself**, after those fixes:
+
+| CVE | Root cause | Relation |
+|---|---|---|
+| CVE-2026-114230 | AMQP frames dispatched as SASL frames → authentication bypass. Fix `0ec4d39707` adds a `desired_state` check to the five `pn_do_*` handlers. | **Different defect.** 0.41.1 contains `0ec4d39707` (verified at `sasl.c:910`). gdb shows the check *passes* in our reproduction (`desired_state == SASL_POSTED_MECHANISMS`, reached by the ordinary server-side handshake). The crash occurs after the check, in decoder-result handling. Impact is a crash, not a bypass. |
+| CVE-2026-105042 | Unbounded recursion in `pn_message_body()` → stack overflow. | Unrelated function. |
+| CVE-2026-115942 / CVE-2026-105031 | TLS wildcard certificate read overflow; OpenSSL trust anchors. | Unrelated subsystem. |
+
+The state validation of CVE-2026-114230 is present and effective; it does not
+prevent a malformed SASL-INIT from yielding a NULL mechanism pointer, because
+that failure happens after the state check.
+
 ---
 
 ## 8. Impact assessment

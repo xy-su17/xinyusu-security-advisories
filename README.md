@@ -27,6 +27,7 @@ published before the agreed date.
 | [20_FFmpeg_drc_channel](20_FFmpeg_drc_channel/advisory.md) | FFmpeg master, `libavfilter/af_adrc.c:drc_channel()` | CWE-125 | 5.3 `AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:L` | Ready to submit; privately reported 2026-11-19 |
 | [22_Mosquitto_send_connect](22_Mosquitto_send_connect/advisory.md) | libmosquitto 1.5–1.6.13, 2.0–2.0.22, 2.1.0–2.1.4, `send__connect()` | CWE-908 / CWE-200 | 4.3 `AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N` | Eclipse CNA scope; follow confidential issue first |
 | [23_QpidProton_pn_do_init](23_QpidProton_pn_do_init/advisory.md) | Apache Qpid Proton 0.41.1 / `main`, `pn_do_init()` → `pni_wrap_server_start()` | CWE-476 / CWE-20 | 7.5 `AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` | New, unfixed upstream; report to Apache security first |
+| [24_HTSlib_bgzf_index_load_hfile](24_HTSlib_bgzf_index_load_hfile/advisory.md) | HTSlib 1.24, `bgzf_index_load_hfile()` / `bgzf_useek()` | CWE-197 / CWE-787, CWE-125 | 4.4 `AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:L` | CVE-2026-116742; 1.24 unfixed, repro analysis |
 
 Numbers follow the original research statistics table (08/17–19/21 are not in
 this repository). Folders are named `NN_Project_VulnerableFunction`.

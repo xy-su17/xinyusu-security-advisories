@@ -1,0 +1,27 @@
+### Observed output (x86\_64, no sanitizer)
+
+```
+libarchive iso9660 writer NULL deref PoC
+pathname: abc/bcd/cde/def/efg/fgh/ghi/hij/ijk (9 components)
+calling archive_write_close() ...
+[1] 12345 segmentation fault  ./poc
+EXIT=139   (128 + 11 = SIGSEGV)
+```
+
+### Observed stack (i386, ASAN+UBSAN)
+
+```
+../libarchive/archive_write_set_format_iso9660.c:3477:27: runtime error:
+    member access within null pointer of type 'struct content'
+==ERROR: AddressSanitizer: SEGV on unknown address 0x00000018
+The signal is caused by a READ memory access.
+    #0 set_directory_record        archive_write_set_format_iso9660.c:3477
+    #1 _write_directory_descriptors                     ...:4366   (depth=8)
+    #2 write_directory_descriptors                      ...:4418
+    #3 iso9660_close                                    ...:2073
+    #4 _archive_write_close                             archive_write.c:659
+    #5 archive_write_close                              archive_virtual.c:67
+    #6 main                                             poc...c:159
+```
+
+(On release v3.7.5 the same crash occurs at `:3487` due to line drift.)

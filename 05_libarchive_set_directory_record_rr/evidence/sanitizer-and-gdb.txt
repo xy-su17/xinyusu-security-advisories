@@ -1,0 +1,53 @@
+### Observed output — x86\_64, **no sanitizers** (master `79c571f8`)
+
+```
+headers done, calling archive_write_close() ...
+EXIT=139                     # 128 + 11 = SIGSEGV
+```
+
+This is not a sanitizer artifact: a plain build genuinely faults.
+
+### Observed output — i386, ASAN+UBSAN (master)
+
+```
+../libarchive/archive_write_set_format_iso9660.c:3146:6: runtime error:
+    store to null pointer of type 'unsigned char'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ...iso9660.c:3146:6
+==ERROR: AddressSanitizer: SEGV on unknown address 0x00000000
+The signal is caused by a WRITE memory access.
+    #0 set_directory_record_rr      archive_write_set_format_iso9660.c:3146
+    #1 set_directory_record                                 ...:3554
+    #2 _write_directory_descriptors                         ...:4386
+    #3 write_directory_descriptors                          ...:4418
+    #4 iso9660_close                                        ...:2073
+    #5 _archive_write_close                                 archive_write.c:659
+```
+
+UBSAN independently reports `store to null pointer` before ASAN reports the
+SEGV — two sanitizers, one conclusion.
+
+### gdb state at the fault (identical on master and v3.7.5)
+
+```
+(gdb) p sllen      -> 0
+(gdb) p slmax      -> 11
+(gdb) p cf         -> (nil)
+(gdb) p cl         -> (nil)
+(gdb) p bp         -> 0x...a60        (non-NULL, so `if (bp != NULL)` passes)
+```
+
+`slmax == 11` is the off-by-one made visible: the loop never entered, `cf`
+was never assigned.
+
+### gdb state at the fault (identical on master and v3.7.5)
+
+```
+(gdb) p sllen      -> 0
+(gdb) p slmax      -> 11
+(gdb) p cf         -> (nil)
+(gdb) p cl         -> (nil)
+(gdb) p bp         -> 0x...a60        (non-NULL, so `if (bp != NULL)` passes)
+```
+
+`slmax == 11` is the off-by-one made visible: the loop never entered, `cf`
+was never assigned.

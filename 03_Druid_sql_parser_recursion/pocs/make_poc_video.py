@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a terminal-recording style MP4 from REAL PoC execution on <research-server>.
+"""Generate a terminal-recording style MP4 from REAL PoC execution on 10.205.1.30.
 
 The commands are executed over SSH for real; stdout/stderr is captured and then
 rendered frame-by-frame into an MP4. No AI-generated / fabricated content.
@@ -13,8 +13,8 @@ import time
 from PIL import Image, ImageDraw, ImageFont
 import imageio_ffmpeg
 
-SERVER = "root@<research-server>"
-BASE = "WORK/recon/druid"
+SERVER = "root@10.205.1.30"
+BASE = "/Users/geekfly/WorkBuddy/2026-11-02-20-35-00/recon/druid"
 CACHE = os.path.join(BASE, "poc_session.json")
 OUT = os.path.join(BASE, "poc_verification.mp4")
 
@@ -42,13 +42,13 @@ CYAN = (121, 192, 255)
 DIM = (110, 118, 129)
 MONO = "/System/Library/Fonts/SFNSMono.ttf"
 SANS = "/System/Library/Fonts/PingFang.ttc"
-PROMPT = "root@<research-server>:$WORK/hyf# "
+PROMPT = "root@10.205.1.30:/opt/hyf# "
 
 
 def collect():
     session = []
     for tag, cmd in COMMANDS:
-        full = "cd $WORK/hyf && " + cmd
+        full = "cd /opt/hyf && " + cmd
         t0 = time.time()
         r = subprocess.run(
             ["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", SERVER, full],
@@ -127,7 +127,7 @@ def render_title(img, sub=False):
         ]:
             d.text((W // 2, y), ln, font=f_small, fill=DIM, anchor="mm")
             y += 42
-    d.text((W // 2, H - 55), "Real execution captured from <research-server> - output not simulated", font=ImageFont.truetype(MONO, 17), fill=DIM, anchor="mm")
+    d.text((W // 2, H - 55), "Real execution captured from 10.205.1.30 - output not simulated", font=ImageFont.truetype(MONO, 17), fill=DIM, anchor="mm")
 
 
 def render_term(img, lines, typing):
@@ -135,7 +135,7 @@ def render_term(img, lines, typing):
     d.rectangle([0, 0, W, 46], fill=BAR)
     for i, c in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
         d.ellipse([22 + i * 26, 15, 36 + i * 26, 29], fill=c)
-    d.text((W // 2, 23), "root@<research-server>: $WORK/hyf — bash", font=ImageFont.truetype(MONO, 17), fill=DIM, anchor="mm")
+    d.text((W // 2, 23), "root@10.205.1.30: /opt/hyf — bash", font=ImageFont.truetype(MONO, 17), fill=DIM, anchor="mm")
 
     font = ImageFont.truetype(MONO, 18)
     line_h = 26

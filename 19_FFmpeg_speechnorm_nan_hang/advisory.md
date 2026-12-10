@@ -1,8 +1,9 @@
 # FFmpeg af_speechnorm infinite loop on NaN PCM samples
 
-**Table no.:** 19  
-**Host:** Mac  
-**Status:** Reported 2026-11-17; upstream status to verify
+**Date:** 2026-11-17
+**Target:** FFmpeg `libavfilter/af_speechnorm.c`, upstream `FFmpeg/FFmpeg` master
+**Reporter:** Xinyu.Su — Information Engineering University, Zhengzhou, China (xinyu.su@zut.edu.cn)
+**Status:** Reported privately; upstream status not confirmed.
 
 ---
 

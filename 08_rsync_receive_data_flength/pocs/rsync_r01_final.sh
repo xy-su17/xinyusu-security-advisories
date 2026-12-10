@@ -17,7 +17,7 @@
 # The receiver under test is the stock rsync 3.5.2 build (ASan/UBSan enabled).
 # ---------------------------------------------------------------------------
 set -u
-R=$WORK
+R=/root/vulnresearch
 W=$R/work
 P=$R/poc/rsync_r01
 EV=$P/evidence_final.txt
@@ -49,7 +49,7 @@ log "=== [1] build PATCHED receiver (receiver.c only) ==="
 rm -rf "$W/rsync-fixed"
 cp -a "$W/rsync-asan" "$W/rsync-fixed"
 python3 - <<'PY'
-p = "$WORK/work/rsync-fixed/receiver.c"
+p = "/root/vulnresearch/work/rsync-fixed/receiver.c"
 s = open(p).read()
 old = ("\t\tsum.flength = (OFF_T)sum.count * sum.blength;\n"
        "\t\tif (sum.remainder)\n"
@@ -62,7 +62,7 @@ new = old + ("\t\t/* Mirror the sender-side clamp in match.c: a hostile peer mus
 if old not in s:
     raise SystemExit("PATCH_ANCHOR_NOT_FOUND")
 open(p, "w").write(s.replace(old, new, 1))
-open("$WORK/work/rsync-fixed/.wb_patched", "w").write("ok")
+open("/root/vulnresearch/work/rsync-fixed/.wb_patched", "w").write("ok")
 print("PATCHED receiver.c")
 PY
 if [ ! -f "$W/rsync-fixed/.wb_patched" ]; then log "PATCH_FAIL"; exit 1; fi

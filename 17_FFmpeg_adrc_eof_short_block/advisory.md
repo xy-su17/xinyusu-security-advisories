@@ -1,8 +1,9 @@
 # FFmpeg af_adrc EOF short-block heap-buffer-overflow read (initial report)
 
-**Table no.:** 17  
-**Host:** Mac  
-**Status:** Reported 2026-11-17; superseded by entry 20
+**Date:** 2026-11-17
+**Target:** FFmpeg `libavfilter/af_adrc.c`, upstream `FFmpeg/FFmpeg` master
+**Reporter:** Xinyu.Su — Information Engineering University, Zhengzhou, China (xinyu.su@zut.edu.cn)
+**Status:** Initial report. The same filter is analysed in more detail in `20_FFmpeg_drc_channel`, which supersedes this one.
 
 ---
 

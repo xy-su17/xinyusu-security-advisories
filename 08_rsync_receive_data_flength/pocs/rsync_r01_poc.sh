@@ -16,10 +16,10 @@
 # Evidence = elapsed time, child CPU, gdb backtrace + sum.flength value.
 # ---------------------------------------------------------------------------
 set -u
-R=/root/vulnresearch
+R=$WORK
 W=$R/work
 P=$R/poc/rsync_r01
-L=/root/vulnresearch/logs
+L=$WORK/logs
 GOOD=$W/rsync-asan/rsync
 EVIL=$W/rsync-evil/rsync
 PORT=8873
@@ -33,7 +33,7 @@ echo "=== [1] build malicious sender (sender.c only) ==="
 rm -rf "$W/rsync-evil"
 cp -a "$W/rsync-asan" "$W/rsync-evil"
 python3 - <<'PY'
-p = "/root/vulnresearch/work/rsync-evil/sender.c"
+p = "$WORK/work/rsync-evil/sender.c"
 s = open(p).read()
 old = "\t\twrite_ndx_and_attrs(f_out, ndx, iflags, fname, file, fnamecmp_type, xname, xlen);\n\t\twrite_sum_head(f_xfer, s);"
 new = """\t\twrite_ndx_and_attrs(f_out, ndx, iflags, fname, file, fnamecmp_type, xname, xlen);
@@ -54,7 +54,7 @@ if old not in s:
     i = s.find("write_sum_head(f_xfer")
     raise SystemExit("PATCH_ANCHOR_NOT_FOUND near: " + repr(s[max(0,i-140):i+40]))
 open(p, "w").write(s.replace(old, new, 1))
-open("/root/vulnresearch/work/rsync-evil/.wb_patched", "w").write("ok")
+open("$WORK/work/rsync-evil/.wb_patched", "w").write("ok")
 print("PATCHED sender.c")
 PY
 [ -f "$W/rsync-evil/.wb_patched" ] || { echo "PATCH_FAIL (anchor mismatch)"; exit 1; }

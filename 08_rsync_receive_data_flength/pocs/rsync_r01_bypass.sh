@@ -10,7 +10,7 @@
 # receiver in the loop indefinitely with no allocation error at all.
 # ---------------------------------------------------------------------------
 set -u
-R=/root/vulnresearch
+R=$WORK
 W=$R/work
 P=$R/poc/rsync_r01
 EV=$P/evidence_bypass.txt

@@ -49,9 +49,9 @@ memset(in_buffer + in->nb_samples, 0, (s->overlap - in->nb_samples) * sizeof(flo
 
 ## 资产
 
-- harness 最小样本: 服务器 `/root/wb2-ffmpeg/artifacts-af-a/adrc/crash-837051d1...`（518B，6字节头: rate=44100 fmt=s16 stereo 2帧）
-- 端到端 PoC: `/root/wb2-ffmpeg/artifacts-af-a/adrc/poc_adrc.wav`（176KB，1秒 44.1kHz 立体声）
-- 复现构建: `/root/wb2-ffmpeg/src2`（ASAN+UBSAN, clang-asan-ubsan-fuzz toolchain）
+- harness 最小样本: 服务器 `$WORK/artifacts-af-a/adrc/crash-837051d1...`（518B，6字节头: rate=44100 fmt=s16 stereo 2帧）
+- 端到端 PoC: `$WORK/artifacts-af-a/adrc/poc_adrc.wav`（176KB，1秒 44.1kHz 立体声）
+- 复现构建: `$WORK/src2`（ASAN+UBSAN, clang-asan-ubsan-fuzz toolchain）
 - 快照: FFmpeg 8.0.git 5d5a38a7 (2026-10-29)
 
 ## 排除重复的依据

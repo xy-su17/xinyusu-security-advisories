@@ -45,6 +45,24 @@ here: no advisory, PoC or upstream artifact was produced for them in either
 workspace, so there is nothing to publish. Gaps are kept rather than renumbered
 so that the folder number always matches the statistics table.
 
+### Mapping to the statistics sheet
+
+The shared WeCom workbook (`日常记录` → sheet `漏挖`) is the authoritative
+numbering source. Its row 24 is an unpopulated duplicate of the Qpid entry at
+row 23 and was intentionally left in place, so the sheet numbers and the folder
+numbers diverge from that point on:
+
+| Sheet 序号 | Library | Folder |
+|---|---|---|
+| 23 | Qpid | `23_QpidProton_pn_do_init` |
+| 24 | Qpid (empty duplicate row) | — |
+| 25 | HTSlib | `24_HTSlib_bgzf_index_load_hfile` |
+| 26 | ffmpeg-vvc | `25_FFmpeg_VVC_sh_slice_address` |
+
+All other rows (03, 08–20, 22) match their folder prefix exactly. When adding
+future entries, take the next free sheet number and note the folder it maps to.
+
+
 ### Scoring notes
 
 CVSS scores follow v3.1. For entries 09–11, the network vector is conditional on

@@ -4,10 +4,10 @@
 #   A: normal --append-verify                         -> baseline
 #   B: crafted sum header, default --max-alloc        -> backstop aborts transfer
 #   C: crafted sum header + forwarded --max-alloc=0   -> sustained CPU/RSS burn
-# Writes evidence to /root/vulnresearch/poc/rsync_r01/evidence.txt
+# Writes evidence to $WORK/poc/rsync_r01/evidence.txt
 # ---------------------------------------------------------------------------
 set -u
-R=/root/vulnresearch
+R=$WORK
 W=$R/work
 P=$R/poc/rsync_r01
 GOOD=$W/rsync-asan/rsync

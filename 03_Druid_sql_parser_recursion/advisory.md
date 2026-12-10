@@ -157,7 +157,7 @@ ec8f0d7463f5e6c5e80bd8666c19f055ec596318e5c553663411fc828e6c6e5c  DruidVerify.ja
 ### 4.2 编译与运行
 
 ```bash
-cd /opt/hyf
+cd $WORK/hyf
 javac -cp druid-1.2.28.jar DruidVerify.java
 java -cp "druid-1.2.28.jar:." DruidVerify wall 400
 java -cp "druid-1.2.28.jar:." DruidVerify wall 600

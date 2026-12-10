@@ -1,8 +1,9 @@
 # Alibaba Druid SQL 解析器无界递归导致 StackOverflowError 穿透 SQL 防火墙
 
-**Table no.:** 03  
-**Host:** Mac  
-**Status:** CNNVD submission in progress; upstream 1.2.28 unfixed (2026-12-09)
+**Date:** 2026-10-28
+**Target:** Alibaba Druid 1.2.20 through 1.2.28, `com.alibaba.druid.sql.parser`
+**Reporter:** Xinyu.Su — Information Engineering University, Zhengzhou, China (xinyu.su@zut.edu.cn)
+**Status:** Unfixed in 1.2.28, verified 2026-12-09.
 
 ---
 

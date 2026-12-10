@@ -1,8 +1,9 @@
 # rsync receive_data() peer-controlled checksum length has no upper bound
 
-**Table no.:** 08  
-**Host:** Mac  
-**Status:** Reported privately 2026-11-11; upstream classified non-security; CVE request withdrawn
+**Date:** 2026-11-11
+**Target:** rsync 3.5.2 and current upstream `master`, `receiver.c:receive_data()`
+**Reporter:** Xinyu.Su — Information Engineering University, Zhengzhou, China (xinyu.su@zut.edu.cn)
+**Status:** Reported privately; upstream classified this as resource exhaustion rather than a security defect; CVE request withdrawn.
 
 ---
 

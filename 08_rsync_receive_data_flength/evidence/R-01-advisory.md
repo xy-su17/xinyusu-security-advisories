@@ -172,7 +172,7 @@ daemon on `127.0.0.1`.
 Scripts: `poc/rsync_r01_final.sh`, `poc/rsync_r01_bypass.sh`,
 `poc/rsync_r01_poc.sh`, and the independent **wire-level** reproducer
 `poc/rsync_r01_wire_poc.py` (§6.4). Raw evidence:
-`/root/vulnresearch/poc/rsync_r01/evidence_final.txt`,
+`$WORK/poc/rsync_r01/evidence_final.txt`,
 `evidence_bypass.txt`, and `/tmp/rsync_wire_poc/case_*/evidence.txt`.
 
 ### 6.1 Four controlled experiments

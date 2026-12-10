@@ -2,7 +2,7 @@
 # Minimal, robust verification of case C: after the client is gone, the
 # receiver worker keeps burning CPU and growing RSS. Filter by comm (not args),
 # because ps truncates args in a non-tty session.
-R=/root/vulnresearch
+R=$WORK
 W=$R/work
 P=$R/poc/rsync_r01
 GOOD=$W/rsync-asan/rsync

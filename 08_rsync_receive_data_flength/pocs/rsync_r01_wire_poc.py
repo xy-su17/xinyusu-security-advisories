@@ -289,7 +289,7 @@ def main():
         "detect_leaks=0:abort_on_error=0:halt_on_error=0:symbolize=0")
     os.environ["UBSAN_OPTIONS"] = "halt_on_error=0:print_stacktrace=0"
     ap = argparse.ArgumentParser()
-    ap.add_argument("--rsync", default="/root/vulnresearch/work/rsync-asan/rsync")
+    ap.add_argument("--rsync", default="$WORK/work/rsync-asan/rsync")
     ap.add_argument("--work", default="/tmp/rsync_wire_poc")
     ap.add_argument("--dport-control", type=int, default=18973)
     ap.add_argument("--pport-control", type=int, default=18974)

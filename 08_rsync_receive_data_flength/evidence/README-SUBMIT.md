@@ -102,7 +102,7 @@ xinyu.su@zut.edu.cn
 ### 与章节地图的两处偏差（有意为之，请知悉）
 
 * **`Disclosure plan` 没有整节删除，而是改写成一段 3 行的 `Coordinated disclosure` 让权声明**（R-01 为 §10，其余为 §8）。原因：整节删除会造成章节跳号并破坏交叉引用；而厂商确实需要知道披露意向。现在每份只有一句「未公开 PoC、未自行编号、建议 90 天协调期、请确认日期、CVE 决策交维护者」，不再是三份重复的四步命令式清单。
-* **`poc/` 目录前缀被去掉，脚本文件名保留**（如 `` `poc/verify_exim_e07_daemon.sh` `` → `` `verify_exim_e07_daemon.sh` ``）。原因：脚本名对厂商复现有用，真正敏感的是工作区目录结构与 `/root/` `/tmp/` 绝对路径——后者已全部替换为 `local evidence log` / `a local test configuration`。各份 §Scope 末尾统一注明 "Reproducer scripts … available on request"。
+* **`poc/` 目录前缀被去掉，脚本文件名保留**（如 `` `poc/verify_exim_e07_daemon.sh` `` → `` `verify_exim_e07_daemon.sh` ``）。原因：脚本名对厂商复现有用，真正敏感的是工作区目录结构与 绝对路径——后者已全部替换为 `local evidence log` / `a local test configuration`。各份 §Scope 末尾统一注明 "Reproducer scripts … available on request"。
 
 ### 其余改写
 

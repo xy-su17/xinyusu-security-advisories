@@ -15,8 +15,8 @@ Engineering University, Zhengzhou, China.
 | Directory | Product |
 |---|---|
 | [03_Druid_sql_parser_recursion](03_Druid_sql_parser_recursion/advisory.md) | Alibaba Druid — SQL parser (`com.alibaba.druid.sql.parser`) |
-| [04_libarchive_set_directory_record](04_libarchive_set_directory_record/advisory.md) | libarchive — ISO9660 writer `set_directory_record()` |
-| [05_libarchive_set_directory_record_rr](05_libarchive_set_directory_record_rr/advisory.md) | libarchive — ISO9660 writer `set_directory_record_rr()` |
+| [06_Assimp_TextureTransform_Execute](06_Assimp_TextureTransform_Execute/advisory.md) | assimp — `TextureTransform.cpp:Execute()` |
+| [07_Assimp_3DS_ParseHierarchyChunk](07_Assimp_3DS_ParseHierarchyChunk/advisory.md) | assimp — `3DSLoader.cpp:ParseHierarchyChunk()` |
 | [08_rsync_receive_data_flength](08_rsync_receive_data_flength/advisory.md) | rsync — `receiver.c:receive_data()` |
 | [09_Exim_expand_string_internal](09_Exim_expand_string_internal/advisory.md) | Exim — `expand_string_internal()` |
 | [10_Exim_find_variable](10_Exim_find_variable/advisory.md) | Exim — `find_variable()` |
@@ -51,11 +51,6 @@ respective vendors, before publication. Advisory content is limited to the
 technical details necessary for defenders to assess exposure; where a vendor fix
 becomes available, the affected advisory is updated accordingly. See
 [DISCLOSURE.md](DISCLOSURE.md) for the disclosure policy.
-
-Entries 04 and 05 were reported to `security@libarchive.de` on 2026-10-23 via
-GitHub private vulnerability report as well; as of 2026-12-10 upstream has not
-responded for more than one month, so both are being escalated to VulDB with
-CVE requests.
 
 ## Disclaimer
 

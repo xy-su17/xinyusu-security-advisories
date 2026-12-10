@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<X3D profile="Immersive" version="3.0">
+<Scene>
+<Shape>
+<Appearance>
+<Material/>
+<ImageTexture url='"a.png" "b.png"'/>
+</Appearance>
+<Box/>
+</Shape>
+</Scene>
+</X3D>

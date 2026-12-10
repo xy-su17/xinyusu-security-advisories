@@ -1,0 +1,62 @@
+[
+  {
+    "tag": "ENV",
+    "cmd": "java -version 2>&1; javac -version 2>&1",
+    "out": "openjdk version \"17.0.21.1\" 2026-11-17\nOpenJDK Runtime Environment (build 17.0.21.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 17.0.21.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)\njavac 17.0.21.1",
+    "dur": 0.66
+  },
+  {
+    "tag": "ARTIFACTS",
+    "cmd": "ls -l DruidVerify.java DruidVerify.class druid-1.2.28.jar",
+    "out": "-rw-r--r-- 1 root root 4478226 Dec  9 03:36 druid-1.2.28.jar\n-rw-r--r-- 1 root root    2778 Dec  9 05:51 DruidVerify.class\n-rw-r--r-- 1 root root    1355 Dec  9 04:49 DruidVerify.java",
+    "dur": 0.36
+  },
+  {
+    "tag": "COMPILE",
+    "cmd": "javac -cp druid-1.2.28.jar DruidVerify.java && echo \"[OK] compile succeeded\"",
+    "out": "[OK] compile succeeded",
+    "dur": 1.22
+  },
+  {
+    "tag": "CONTROL",
+    "cmd": "java -cp \"druid-1.2.28.jar:.\" DruidVerify wall 400",
+    "out": "mode=wall depth=400 payloadBytes=808 result=OK timeMs=499",
+    "dur": 0.98
+  },
+  {
+    "tag": "POC-WALL",
+    "cmd": "java -cp \"druid-1.2.28.jar:.\" DruidVerify wall 600",
+    "out": "mode=wall depth=600 payloadBytes=1208 result=java.lang.StackOverflowError timeMs=400",
+    "dur": 0.85
+  },
+  {
+    "tag": "CONTROL",
+    "cmd": "java -cp \"druid-1.2.28.jar:.\" DruidVerify single 1400",
+    "out": "mode=single depth=1400 payloadBytes=2808 result=OK timeMs=504",
+    "dur": 1.03
+  },
+  {
+    "tag": "POC-SINGLE",
+    "cmd": "java -cp \"druid-1.2.28.jar:.\" DruidVerify single 1600",
+    "out": "mode=single depth=1600 payloadBytes=3208 result=java.lang.StackOverflowError timeMs=482",
+    "dur": 0.99
+  },
+  {
+    "tag": "CONTROL",
+    "cmd": "java -cp \"druid-1.2.28.jar:.\" DruidVerify statements 800",
+    "out": "mode=statements depth=800 payloadBytes=1608 result=OK timeMs=469",
+    "dur": 0.96
+  },
+  {
+    "tag": "POC-STATEMENTS",
+    "cmd": "java -cp \"druid-1.2.28.jar:.\" DruidVerify statements 1600",
+    "out": "mode=statements depth=1600 payloadBytes=3208 result=java.lang.StackOverflowError timeMs=456",
+    "dur": 0.94
+  },
+  {
+    "tag": "VERSION-MATRIX",
+    "cmd": "for v in 1.2.20 1.2.24 1.2.26 1.2.28; do echo -n \"$v -> \"; java -cp \"druid-$v.jar:.\" DruidVerify wall 600; done",
+    "out": "1.2.20 -> mode=wall depth=600 payloadBytes=1208 result=java.lang.StackOverflowError timeMs=273\n1.2.24 -> mode=wall depth=600 payloadBytes=1208 result=java.lang.StackOverflowError timeMs=397\n1.2.26 -> mode=wall depth=600 payloadBytes=1208 result=java.lang.StackOverflowError timeMs=402\n1.2.28 -> mode=wall depth=600 payloadBytes=1208 result=java.lang.StackOverflowError timeMs=372",
+    "dur": 2.27
+  }
+]

@@ -1,0 +1,39 @@
+To: rsync security contact / GitHub Private Vulnerability Reporting
+Subject: [Private] rsync 3.5.2 — unbounded peer-controlled checksum length in `receive_data()` (CVE request)
+
+Hello,
+
+I would like to report privately a denial-of-service issue in rsync 3.5.2 and
+current upstream `master`, and to request a CVE ID via the appropriate CNA.
+
+`receive_data()` derives `sum.flength = sum.count * sum.blength` from the
+peer-supplied sum header and uses it, without an upper bound, as the
+termination bound of an append-verify checksumming loop. Every individual
+header field passes `read_sum_head()` validation; the derived length is never
+validated against the basis file on disk. The sender-side equivalent path in
+`match.c` already contains the missing clamp, including a comment naming a
+"hostile or confused peer" — the receiver was not updated. The product-overflow
+guard in `io.c` is compiled out on 64-bit `OFF_T` builds.
+
+Evidence attached: a four-case controlled experiment, a default-configuration
+sweep, a wire-level reproduction in which both rsync peers are completely
+stock binaries and a transparent TCP proxy rewrites only the 16-byte sum
+header, and a verified 5-line patch. Sanitizer results: 0 ASan errors,
+0 UBSan errors — this is resource exhaustion, not memory corruption and
+not RCE.
+
+Suggested CWE: CWE-834 (Excessive Iteration); secondary CWE-770 / CWE-400.
+Suggested CVSS v3.1 for an unauthenticated writable module:
+`AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H` → 7.5 HIGH.
+
+Upstream `master` `receive_data()` is byte-identical and still has no clamp,
+so this is not an already-fixed issue. A comparison against the 3.5.0/3.5.2
+CVE lists is in §8 of the attached advisory.
+
+I have not published a PoC or requested an ID myself. I would like to agree a
+coordinated disclosure date (default 90 days) and publish only with the
+patched release. Please let me know which CNA should assign the ID and whether
+you need the introducing commit identified more precisely.
+
+Researcher: Xinyu.Su — Information Engineering University, Zhengzhou, China
+Contact: xinyu.su@zut.edu.cn

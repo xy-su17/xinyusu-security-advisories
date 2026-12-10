@@ -1,0 +1,59 @@
+Subject: Re: [private report] rsync receive_data() unbounded loop on peer-controlled checksum length
+
+Hi Omar,
+
+Thank you for the quick and clear response. I accept the classification: this
+is a CPU/resource-exhaustion condition that does not affect a public read-only
+daemon, and it has no memory-safety impact. I will not request a CVE, will not
+publish the PoC, and am withdrawing it from my security submission set.
+
+I agree with the reasoning. In a read-only daemon deployment the daemon acts
+as the sender, while the affected code path is receive_data() on the receiver;
+the daemon-side exposure I described requires a writable module
+("read only = no"). Our report already lists "read only = yes" as the first
+workaround, and every sanitizer run produced 0 ASan and 0 UBSan errors.
+
+There is, however, a small correctness asymmetry that may still be worth
+fixing as an ordinary (non-security) change, if you are interested:
+
+  match.c (sender side) already clamps a peer-supplied verified-prefix
+  length to the size actually present on disk:
+
+      if (s->flength > len)
+          s->flength = len;
+
+  receiver.c receive_data() computes the same peer-controlled flength but
+  has no counterpart clamp, so a peer can claim a prefix longer than the
+  basis file and drive an arbitrarily long sum_update() loop.
+
+The verified five-line patch is:
+
+  --- a/receiver.c
+  +++ b/receiver.c
+  @@ -526,6 +526,11 @@
+        sum.flength = (OFF_T)sum.count * sum.blength;
+        if (sum.remainder)
+            sum.flength -= sum.blength - sum.remainder;
+  +     /* Mirror the sender-side clamp in match.c: a hostile peer must
+  +      * not be able to claim a verified prefix longer than the basis
+  +      * file we actually have on disk. */
+  +     if (sum.flength > size_r)
+  +         sum.flength = size_r;
+        if (append_mode == 2 && mapbuf) {
+
+With this applied, the crafted header completes in 0.09 s at 0% CPU instead
+of pinning a receiver worker at 100% CPU; normal transfers are unaffected.
+The measurement is an A/B against an otherwise unmodified receiver build.
+
+Would you welcome a normal issue or PR for this as a hardening / consistency
+fix? I am happy to send the patch and the A/B data in whatever form is most
+convenient, or to simply drop the matter if you would rather not carry it.
+I will not open a public issue or discuss the finding publicly until you
+confirm whether that is appropriate.
+
+Thank you again for your time and for the clear policy statement.
+
+Best regards,
+Xinyu.Su
+Information Engineering University, Zhengzhou, China
+xinyu.su@zut.edu.cn

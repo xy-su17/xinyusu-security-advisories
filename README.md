@@ -32,6 +32,7 @@ Engineering University, Zhengzhou, China.
 | [18_FFmpeg_apsyclip_eof_short_block](18_FFmpeg_apsyclip_eof_short_block/advisory.md) | FFmpeg — `af_apsyclip` filter |
 | [19_FFmpeg_speechnorm_nan_hang](19_FFmpeg_speechnorm_nan_hang/advisory.md) | FFmpeg — `af_speechnorm` filter |
 | [20_FFmpeg_drc_channel](20_FFmpeg_drc_channel/advisory.md) | FFmpeg — `af_adrc` filter (`drc_channel()`) |
+| [21_Local-MCP_命令注入漏洞](21_Local-MCP_命令注入漏洞/README.md) | basit-devBE/Local-MCP (`@iflow-mcp/basit-devbe-local-mcp-server`) — OS command injection (CWE-78) |
 | [22_Mosquitto_send_connect](22_Mosquitto_send_connect/advisory.md) | libmosquitto — `send__connect()` |
 | [23_QpidProton_pn_do_init](23_QpidProton_pn_do_init/advisory.md) | Apache Qpid Proton — SASL-INIT handling (`pn_do_init()`) |
 | [24_HTSlib_bgzf_index_load_hfile](24_HTSlib_bgzf_index_load_hfile/advisory.md) | HTSlib — `bgzf_index_load_hfile()` |

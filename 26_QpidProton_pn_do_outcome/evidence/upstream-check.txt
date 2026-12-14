@@ -1,0 +1,15 @@
+Upstream main verification — 2026-12-14
+
+Fetched:
+  https://raw.githubusercontent.com/apache/qpid-proton/main/c/src/sasl/sasl.c
+  https://raw.githubusercontent.com/apache/qpid-proton/main/c/src/core/consumers.h
+
+diff of pn_do_outcome() between 0.41.1 and main: (empty)
+  both call pn_amqp_decode_sasl_outcome() without a success check at line ~1061
+  both set transport->authenticated = (sasl->outcome == PN_SASL_OK)
+
+consume_ubyte() on main:
+  *ubyte = 0;
+  if (!pni_consumer_readf8(consumer, &type)) return false;
+
+Therefore the defect is present in shipped 0.41.1 and in upstream main.

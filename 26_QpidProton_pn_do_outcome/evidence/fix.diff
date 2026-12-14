@@ -1,0 +1,19 @@
+--- a/c/src/sasl/sasl.c
++++ b/c/src/sasl/sasl.c
+@@ -1058,6 +1058,13 @@
+   uint8_t outcome;
+   pn_bytes_t recv;
+ 
++  if (payload.size < 7 || payload.start[5] == 0 || payload.start[6] != 0x50) {
++    pnx_sasl_error(transport, "Malformed sasl-outcome", "amqp:decode-error");
++    sasl->outcome = PN_SASL_PERM;
++    pnx_sasl_set_desired_state(transport, SASL_RECVED_FAILURE);
++    return 0;
++  }
+   pn_amqp_decode_sasl_outcome(payload, &outcome, &recv);
+ 
+   // Preset the outcome to what the server sent us - the plugin can alter this.
+
+Note: minimal demonstrative guard used for the A/B only. A production fix
+should change the generated SASL decoder contract to expose decode success
+separately from bytes consumed, and apply the check in all five pn_do_* handlers.

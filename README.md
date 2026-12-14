@@ -34,6 +34,7 @@ Engineering University, Zhengzhou, China.
 | [23_QpidProton_pn_do_init](23_QpidProton_pn_do_init/advisory.md) | Apache Qpid Proton — SASL-INIT handling (`pn_do_init()`) |
 | [24_HTSlib_bgzf_index_load_hfile](24_HTSlib_bgzf_index_load_hfile/advisory.md) | HTSlib — `bgzf_index_load_hfile()` |
 | [25_FFmpeg_VVC_sh_slice_address](25_FFmpeg_VVC_sh_slice_address/advisory.md) | FFmpeg — VVC decoder (`sh_slice_address()`) |
+| [26_QpidProton_pn_do_outcome](26_QpidProton_pn_do_outcome/advisory.md) | Apache Qpid Proton — client SASL-OUTCOME handling (`pn_do_outcome()`) |
 
 Folders are named `NN_Project_VulnerableFunction`. The numbering is not
 contiguous; a number without a folder has no published advisory.

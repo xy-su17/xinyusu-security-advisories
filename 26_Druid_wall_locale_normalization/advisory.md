@@ -20,7 +20,7 @@
 | CWE | **CWE-178** (Improper Handling of Case Sensitivity); CWE-184 (Incomplete Blacklist); CWE-20 |
 | Attack vector | Network (indirect): attacker-supplied SQL reaching a WallFilter-protected datasource |
 | Impact | SQL-injection protection bypass (deny function / deny schema rules失效) |
-| Suggested CVSS 3.1 | `CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N` → **5.6 (Medium)** |
+| Suggested CVSS 3.1 | `CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N` → **5.3 (Medium)** |
 | Distinct from | Already-reported DoS in this product (`CNNVD-2026-33604140`, CWE-674 recursion); different component, root cause and impact |
 
 ## 2. Summary

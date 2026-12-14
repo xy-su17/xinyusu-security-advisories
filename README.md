@@ -37,6 +37,7 @@ Engineering University, Zhengzhou, China.
 | [23_QpidProton_pn_do_init](23_QpidProton_pn_do_init/advisory.md) | Apache Qpid Proton — SASL-INIT handling (`pn_do_init()`) |
 | [24_HTSlib_bgzf_index_load_hfile](24_HTSlib_bgzf_index_load_hfile/advisory.md) | HTSlib — `bgzf_index_load_hfile()` |
 | [25_FFmpeg_VVC_sh_slice_address](25_FFmpeg_VVC_sh_slice_address/advisory.md) | FFmpeg — VVC decoder (`sh_slice_address()`) |
+| [26_QpidProton_pn_do_outcome](26_QpidProton_pn_do_outcome/advisory.md) | Apache Qpid Proton — client SASL-OUTCOME handling (`pn_do_outcome()`) |
 | [27_RAGFlow_xlsx_unzip_nolimit](27_RAGFlow_xlsx_unzip_nolimit/advisory.md) | RAGFlow — XLSX parser (`excelize.OpenReader`) decompression limits |
 | [28_RAGFlow_docx_cpu_starvation](28_RAGFlow_docx_cpu_starvation/advisory.md) | RAGFlow — document ingestion worker (DOCX/text chunking pipeline) |
 | [29_QAnything_noauth_api_takeover](29_QAnything_noauth_api_takeover/advisory.md) | QAnything — knowledge base API (29 routes, missing authentication) |

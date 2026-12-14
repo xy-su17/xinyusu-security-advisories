@@ -1,0 +1,9 @@
+Generated decoder probe (Qpid Proton 0.41.1)
+Direct call: pn_amqp_decode_sasl_outcome(payload, &outcome, &recv)
+
+file=pocs_outcome/bad_outcome.bin  frame=14 body=6 consumed=6 outcome=0 recv.size=0 recv.start=(nil)
+file=pocs_outcome/good_outcome.bin frame=17 body=9 consumed=9 outcome=1 recv.size=0 recv.start=(nil)
+
+Conclusion: the decoder always returns a non-zero byte count, so callers cannot
+detect decode failure from its return value. On failure consume_ubyte() leaves
+*outcome == 0, which equals PN_SASL_OK.

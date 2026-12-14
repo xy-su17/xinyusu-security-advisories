@@ -19,7 +19,7 @@ Alibaba Druid WallFilter deny-list bypass under Turkish locale via locale-sensit
 `CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N`
 
 ## CVSS v3.1 base score
-5.6 (Medium)
+5.3 (Medium)
 
 ## Scoring rationale
 - AV:N — the SQL carrying the payload arrives over the network through the application.
@@ -29,7 +29,7 @@ Alibaba Druid WallFilter deny-list bypass under Turkish locale via locale-sensit
 - S:U — scope unchanged.
 - C:H — with a reachable injection point, the bypass enables arbitrary file read / metadata dump through LOAD_FILE / INFORMATION_SCHEMA.
 - I:N / A:N — the bypass itself does not directly modify data or affect availability.
-- If a deployment uses an unauthenticated injection point, PR becomes N and the score rises to 6.5; the authenticated-reachable case is used conservatively.
+- If a deployment uses an unauthenticated injection point, PR becomes N and the score rises to 5.9; the authenticated-reachable case is used conservatively.
 
 ## CWE
 CWE-178 (Improper Handling of Case Sensitivity); secondary CWE-184 (Incomplete Blacklist), CWE-20.

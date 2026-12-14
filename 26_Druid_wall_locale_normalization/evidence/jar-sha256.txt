@@ -1,0 +1,5 @@
+# SHA-256 of official Druid jars used for verification
+d3922dceb45a7445c1acdc8c7550541333667ff27d2b8911d376109d9810d287  /opt/hyf/druid-1.2.20.jar
+1db6e535ce91e4982f5d27882950e35811a3a3c7d58576c865b1cb088794fe0e  /opt/hyf/druid-1.2.24.jar
+863b9f531cf0dad3771e3708367274002c9e6d304243df867944d64a7f3e0294  /opt/hyf/druid-1.2.26.jar
+c4cec3792390a2bbe6020d59be52160fd38d15de0f00dc52702eb91128c695a5  /opt/hyf/druid-1.2.28.jar

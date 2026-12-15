@@ -37,6 +37,7 @@ Engineering University, Zhengzhou, China.
 | [23_QpidProton_pn_do_init](23_QpidProton_pn_do_init/advisory.md) | Apache Qpid Proton — SASL-INIT handling (`pn_do_init()`) |
 | [24_HTSlib_bgzf_index_load_hfile](24_HTSlib_bgzf_index_load_hfile/advisory.md) | HTSlib — `bgzf_index_load_hfile()` |
 | [25_FFmpeg_VVC_sh_slice_address](25_FFmpeg_VVC_sh_slice_address/advisory.md) | FFmpeg — VVC decoder (`sh_slice_address()`) |
+| [26_llama2c_checkpoint_config](26_llama2c_checkpoint_config/advisory.md) | karpathy/llama2.c — unchecked checkpoint `Config` fields (CWE-369/125/787) |
 
 Folders are named `NN_Project_VulnerableFunction`. The numbering is not
 contiguous; a number without a folder has no published advisory.

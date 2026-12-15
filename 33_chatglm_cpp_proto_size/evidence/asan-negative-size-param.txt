@@ -1,0 +1,21 @@
+=================================================================
+==1201218==ERROR: AddressSanitizer: negative-size-param: (size=-1)
+    #0 0x716dc7afb5bd in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 0x589ca91e6aa1 in google::protobuf::internal::EpsCopyInputStream::InitFrom(google::protobuf::StringPiece) /opt/chatglm-src/chatglm.cpp-main/third_party/sentencepiece/src/../third_party/protobuf-lite/google/protobuf/parse_context.h:234
+    #2 0x589ca91e6aa1 in google::protobuf::internal::ParseContext::ParseContext<google::protobuf::StringPiece&>(int, bool, char const**, google::protobuf::StringPiece&) /opt/chatglm-src/chatglm.cpp-main/third_party/sentencepiece/src/../third_party/protobuf-lite/google/protobuf/parse_context.h:385
+    #3 0x589ca91e6aa1 in bool google::protobuf::internal::MergeFromImpl<false>(google::protobuf::StringPiece, google::protobuf::MessageLite*, google::protobuf::MessageLite::ParseFlags) /opt/chatglm-src/chatglm.cpp-main/third_party/sentencepiece/third_party/protobuf-lite/message_lite.cc:142
+    #4 0x589ca91e6aa1 in bool google::protobuf::MessageLite::ParseFrom<(google::protobuf::MessageLite::ParseFlags)1, google::protobuf::StringPiece>(google::protobuf::StringPiece const&) /opt/chatglm-src/chatglm.cpp-main/third_party/sentencepiece/src/../third_party/protobuf-lite/google/protobuf/message_lite.h:579
+    #5 0x589ca91e6aa1 in google::protobuf::MessageLite::ParseFromArray(void const*, int) /opt/chatglm-src/chatglm.cpp-main/third_party/sentencepiece/third_party/protobuf-lite/message_lite.cc:325
+    #6 0x589ca9174e4b in sentencepiece::SentencePieceProcessor::LoadFromSerializedProto(std::basic_string_view<char, std::char_traits<char> >) /opt/chatglm-src/chatglm.cpp-main/third_party/sentencepiece/src/sentencepiece_processor.cc:232
+    #7 0x589ca8fa18bc in chatglm::ChatGLMTokenizer::ChatGLMTokenizer(std::basic_string_view<char, std::char_traits<char> >) /opt/chatglm-src/chatglm.cpp-main/chatglm.cpp:964
+    #8 0x589ca8fad431 in std::__detail::_MakeUniq<chatglm::ChatGLMTokenizer>::__single_object std::make_unique<chatglm::ChatGLMTokenizer, std::basic_string_view<char, std::char_traits<char> >&>(std::basic_string_view<char, std::char_traits<char> >&) /usr/include/c++/13/bits/unique_ptr.h:1070
+    #9 0x589ca8fad431 in chatglm::Pipeline::Pipeline(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, int) /opt/chatglm-src/chatglm.cpp-main/chatglm.cpp:2149
+    #10 0x589ca8e4a63f in chat /opt/chatglm-src/chatglm.cpp-main/main.cpp:174
+    #11 0x589ca8e4198f in main /opt/chatglm-src/chatglm.cpp-main/main.cpp:336
+    #12 0x716dc722a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #13 0x716dc722a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #14 0x589ca8e45f54 in _start (/opt/chatglm-src/chatglm.cpp-main/build-asan/bin/main+0x80f54) (BuildId: 5b1e1ff1ab15d7271f9d5f7712f27654ca7b57d8)
+
+Address 0x716dc80d6044 is a wild pointer inside of access range of size 0x000000000001.
+SUMMARY: AddressSanitizer: negative-size-param ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115 in memcpy
+==1201218==ABORTING

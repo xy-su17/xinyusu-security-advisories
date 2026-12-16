@@ -1,0 +1,34 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGSEGV, Segmentation fault.
+0x000055555555c391 in NnNetwork::serve(char const*, int) [clone .cold] ()
+#0  0x000055555555c391 in NnNetwork::serve(char const*, int) [clone .cold] ()
+#1  0x000055555559dfc2 in runWorkerApp(AppCliArgs*) ()
+#2  0x000055555556069b in main ()
+rax            0x11                17
+rbx            0x0                 0
+rcx            0x0                 0
+rdx            0x0                 0
+rsi            0x7ffff7a045c0      140737347864000
+rdi            0x7fffffffe3f0      140737488348144
+rbp            0x7fffffffe730      0x7fffffffe730
+rsp            0x7fffffffe5d0      0x7fffffffe5d0
+r8             0x64                100
+r9             0x0                 0
+r10            0x0                 0
+r11            0x0                 0
+r12            0xffffffff          4294967295
+r13            0x4                 4
+r14            0x0                 0
+r15            0x7fffffffe9a0      140737488349600
+rip            0x55555555c391      0x55555555c391 <NnNetwork::serve(char const*, int) [clone .cold]+895>
+eflags         0x10246             [ PF ZF IF RF ]
+cs             0x33                51
+ss             0x2b                43
+ds             0x0                 0
+es             0x0                 0
+fs             0x0                 0
+gs             0x0                 0
+fs_base        0x7ffff7e8d740      140737352619840
+gs_base        0x0                 0

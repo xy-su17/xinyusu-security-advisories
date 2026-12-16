@@ -1,0 +1,16 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==844113==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x56bf65c09932 bp 0x7fff4233bdd0 sp 0x7fff4233bdc0 T0)
+==844113==The signal is caused by a READ memory access.
+==844113==Hint: address points to the zero page.
+    #0 0x56bf65c09932 in NnSocket::assign(int) src/nn/nn-network.cpp:285
+    #1 0x56bf65c09e10 in NnNetwork::serve(char const*, int) src/nn/nn-network.cpp:313
+    #2 0x56bf65ad0144 in runDiffusionGemmaWorker(DiffusionGemmaCliArgs*) src/diffusion-gemma-app.cpp:251
+    #3 0x56bf65abd1ec in main src/ddllm.cpp:325
+    #4 0x75d8ff62a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #5 0x75d8ff62a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #6 0x56bf65ab6854 in _start (/opt/cnvd-work/ddl/ddllm_asan+0x1c854) (BuildId: 083d8303135ef6a7deee18ee8efbd02db96f078c)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV src/nn/nn-network.cpp:285 in NnSocket::assign(int)
+==844113==ABORTING

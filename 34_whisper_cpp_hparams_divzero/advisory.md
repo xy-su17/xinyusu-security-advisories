@@ -65,13 +65,18 @@ static void read_safe(whisper_model_loader * loader, T & dest) {
 `hparams.n_audio_head` is attacker-controlled and never validated to be
 non-zero. `n_state / n_head` at `src/whisper.cpp:2096` divides by zero.
 
-Note on prior work: CVE-2026-10298 covered a *different* consequence of loose
-hparams handling (n_audio_state = 0 → zero-sized tensor → NULL deref /
-GGML_ASSERT, CWE-476) and reported a fix in v1.8.6. The current master does
-**not** contain that validation, and the fault reported here is a distinct
-CWE (369) at a distinct code path (graph construction division, not tensor
-allocation). No CVE/GHSA matches an `n_audio_head` division-by-zero
-(searched 2026-12-16).
+Note on prior work: GitHub issue #3807 / CVE-2026-10298 covered a *different*
+consequence of loose hparams handling (n_audio_state = 0 → zero-sized tensor →
+NULL deref at whisper.cpp:3688 / GGML_ASSERT at ggml.c:3221, CWE-476/617) and
+reported a fix in v1.8.6. Issue #3807 was subsequently closed `not_planned`
+without a merged fix; current master does **not** contain that validation.
+The fault reported here is a distinct hyperparameter (`n_audio_head`, not
+`n_audio_state`), code path (graph-construction division at whisper.cpp:2096,
+not tensor allocation), CWE (369) and signal (SIGFPE vs SIGABRT). Although
+#3807's suggested validation mentions `n_audio_head <= 0`, it was never
+applied, and a single future fix would close both — they are tracked
+separately as independent defects. No CVE/GHSA matches an `n_audio_head`
+division-by-zero (searched 2026-12-16).
 
 ## 4. Proof of concept
 

@@ -1,0 +1,16 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==767321==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x5f540fd2c15c bp 0x7ffc11b6fe00 sp 0x7ffc11b6fdf0 T0)
+==767321==The signal is caused by a READ memory access.
+==767321==Hint: address points to the zero page.
+    #0 0x5f540fd2c15c in NnSocket::assign(int) src/nn/nn-network.cpp:314
+    #1 0x5f540fd2d8d1 in NnNetwork::serve(char const*, int) src/nn/nn-network.cpp:438
+    #2 0x5f540fdd7535 in runWorkerApp(AppCliArgs*) src/app.cpp:342
+    #3 0x5f540fd13bb2 in main src/dllama.cpp:275
+    #4 0x7d5cb002a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #5 0x7d5cb002a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #6 0x5f540fd102c4 in _start (/opt/cnvd-work/dllama-poc/asan_binary+0x132c4) (BuildId: 82f03f54228f44f21ccfa55ee0cf6e781eab060e)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV src/nn/nn-network.cpp:314 in NnSocket::assign(int)
+==767321==ABORTING

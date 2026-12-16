@@ -39,6 +39,7 @@ Engineering University, Zhengzhou, China.
 | [25_FFmpeg_VVC_sh_slice_address](25_FFmpeg_VVC_sh_slice_address/advisory.md) | FFmpeg — VVC decoder (`sh_slice_address()`) |
 | [32_llama2c_checkpoint_config](32_llama2c_checkpoint_config/advisory.md) | karpathy/llama2.c — unchecked checkpoint `Config` fields (CWE-369/125/787) |
 | [33_chatglm_cpp_proto_size](33_chatglm_cpp_proto_size/advisory.md) | li-plus/chatglm.cpp — unchecked `proto_size` in model loader (CWE-125) |
+| [34_whisper_cpp_hparams_divzero](34_whisper_cpp_hparams_divzero/advisory.md) | ggml-org/whisper.cpp — unchecked `n_audio_head` in model hparams → division by zero (CWE-369) |
 
 Folders are named `NN_Project_VulnerableFunction`. The numbering is not
 contiguous; a number without a folder has no published advisory.

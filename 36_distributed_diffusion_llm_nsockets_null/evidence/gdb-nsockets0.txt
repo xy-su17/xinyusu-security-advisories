@@ -1,0 +1,17 @@
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000555555566152 in NnNetwork::serve(char const*, int) [clone .cold] ()
+#0  0x0000555555566152 in NnNetwork::serve(char const*, int) [clone .cold] ()
+#1  0x000055555556d73a in runDiffusionGemmaWorker(DiffusionGemmaCliArgs*) ()
+#2  0x00005555555681f1 in main ()
+rax            0x11                17
+rbx            0x0                 0
+rcx            0x0                 0
+rdx            0x0                 0
+A debugging session is active.
+
+	Inferior 1 [process 845466] will be killed.
+
+Quit anyway? (y or n) [answered Y; input not from terminal]

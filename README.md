@@ -41,6 +41,7 @@ Engineering University, Zhengzhou, China.
 | [33_chatglm_cpp_proto_size](33_chatglm_cpp_proto_size/advisory.md) | li-plus/chatglm.cpp — unchecked `proto_size` in model loader (CWE-125) |
 | [34_whisper_cpp_hparams_divzero](34_whisper_cpp_hparams_divzero/advisory.md) | ggml-org/whisper.cpp — unchecked `n_audio_head` in model hparams → division by zero (CWE-369) |
 | [35_distributed_llama_nsockets_null_write](35_distributed_llama_nsockets_null_write/advisory.md) | b4rtaz/distributed-llama — unauthenticated worker `nSockets=0` NULL pointer dereference/write (CWE-476/787) |
+| [36_distributed_diffusion_llm_nsockets_null](36_distributed_diffusion_llm_nsockets_null/advisory.md) | b4rtaz/distributed-diffusion-llm — unauthenticated worker `nSockets=0` NULL pointer dereference (CWE-476/787) |
 
 Folders are named `NN_Project_VulnerableFunction`. The numbering is not
 contiguous; a number without a folder has no published advisory.

@@ -1,0 +1,54 @@
+register_backend: registered backend CPU (1 devices)
+register_device: registered device CPU (Intel(R) Xeon(R) Gold 5120 CPU @ 2.20GHz)
+load_backend: failed to find ggml_backend_init in /opt/whisper-src/whisper.cpp-master/build-asan/bin/libggml-cpu.so
+whisper_init_from_file_with_params_no_state: loading model from 'whisper_fpe.bin'
+whisper_init_with_params_no_state: use gpu    = 0
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51864
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 384
+whisper_model_load: n_audio_head  = 0
+whisper_model_load: n_audio_layer = 4
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 384
+whisper_model_load: n_text_head   = 6
+whisper_model_load: n_text_layer  = 4
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 1 (tiny)
+whisper_model_load: adding 51863 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:          CPU total size =    77.11 MB
+whisper_model_load: model size    =    0.00 MB
+whisper_model_load: WARN no tensors loaded from model file - assuming empty model for testing
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =    3.15 MB
+whisper_init_state: kv cross size =    9.44 MB
+whisper_init_state: kv pad  size  =    2.36 MB
+whisper_init_state: compute buffer (conv)   =   13.21 MB
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==3235161==ERROR: AddressSanitizer: FPE on unknown address 0x701f4191a1cb (pc 0x701f4191a1cb bp 0x7ffc20585470 sp 0x7ffc20585350 T0)
+    #0 0x701f4191a1cb in whisper_build_graph_encoder /opt/whisper-src/whisper.cpp-master/src/whisper.cpp:2096
+    #1 0x701f4191f91d in operator() /opt/whisper-src/whisper.cpp-master/src/whisper.cpp:3607
+    #2 0x701f4193dfaf in __invoke_impl<ggml_cgraph*, whisper_init_state(whisper_context*)::<lambda()>&> /usr/include/c++/13/bits/invoke.h:61
+    #3 0x701f4193c6a7 in __invoke_r<ggml_cgraph*, whisper_init_state(whisper_context*)::<lambda()>&> /usr/include/c++/13/bits/invoke.h:114
+    #4 0x701f4193aaa2 in _M_invoke /usr/include/c++/13/bits/std_function.h:290
+    #5 0x701f4194ead3 in std::function<ggml_cgraph* ()>::operator()() const /usr/include/c++/13/bits/std_function.h:591
+    #6 0x701f41914975 in whisper_sched_graph_init /opt/whisper-src/whisper.cpp-master/src/whisper.cpp:546
+    #7 0x701f419204da in whisper_init_state /opt/whisper-src/whisper.cpp-master/src/whisper.cpp:3605
+    #8 0x701f41921480 in whisper_init_from_file_with_params /opt/whisper-src/whisper.cpp-master/src/whisper.cpp:3872
+    #9 0x61a6211cc2bc in main /opt/whisper-src/whisper.cpp-master/examples/cli/cli.cpp:1118
+    #10 0x701f4062a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #11 0x701f4062a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x61a6211c1d94 in _start (/opt/whisper-src/whisper.cpp-master/build-asan/bin/whisper-cli+0x65d94) (BuildId: b52c15e7d7bd18398509475aef6aea7e1a2b2c5d)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: FPE /opt/whisper-src/whisper.cpp-master/src/whisper.cpp:2096 in whisper_build_graph_encoder
+==3235161==ABORTING

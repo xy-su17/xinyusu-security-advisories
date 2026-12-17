@@ -1,0 +1,22 @@
+# RAGFlow v1.1.0 — XLSX decompression measurements (2026-12-10/11)
+
+Harness: Go 1.27.4 + excelize v2.11.1 (matching `go.mod`), `pocs/probe.go`
+(`VmHWM` read from `/proc/self/status`).
+
+```
+test8.xlsx   (8 parts,  0.49 MB compressed, 112 MB decompressed):  peak RSS 293 MB,  <1 s, 598x
+bomb100.xlsx (100 parts, 6.14 MB compressed, 1400 MB decompressed): peak RSS 3368 MB, 5.2 s, 549x
+```
+
+Live instance `infiniflow/ragflow:v1.1.0` (`ragflow_server` PID 1):
+
+```
+before parse:        VmHWM 421 MB
+after parse (+4 s):  VmHWM 837 MB  (+416 MB from the 0.49 MB test8.xlsx upload)
+after parse (+24 s): VmHWM 848 MB; resident heap high-water 997 MB retained by Go runtime
+container HostConfig.Memory = 0 (unlimited)
+```
+
+Forged-ZIP-size test (declared 100 B, actual 60 MB): Go 1.27.4 `archive/zip`
+truncated at the declared size (`copied:75, unexpected EOF`), so the declared-size
+bound is effective and the fix is to pass lower `excelize.Options` values.

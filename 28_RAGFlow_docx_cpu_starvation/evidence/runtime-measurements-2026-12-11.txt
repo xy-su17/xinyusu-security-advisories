@@ -1,0 +1,27 @@
+# RAGFlow v1.1.0 — ingestion CPU-starvation observations (2026-12-11)
+
+Live instance `infiniflow/ragflow:v1.1.0`, self-registered normal tenant account.
+
+```
+docx_small.docx (~12 KB, ~30 B text):   parse completes in ~12 s (control)
+docx_8.docx     (0.06 MB on disk, 8 MB single paragraph):
+    ingestion_status RUNNING, progress 0.4, container CPU ~100%, >20 min without completion
+pptx_8.pptx     (36 KB, 8 MB text):     progress 0.8, CPU ~100%, >5 min
+txt_8.txt       (8 MB single line):     progress 0.4, CPU ~100%, 96 s
+docx 120 MB single paragraph:           office_oxide OpenFromBytes: parse error (size rejected)
+VmRSS: 1.3-1.4 GB (baseline ~1.0 GB), CPU-bound, not memory-bound
+```
+
+Queue starvation: 4 documents uploaded while the 8 MB task ran stayed `SCHEDULED`.
+
+Cancellation / persistence:
+
+```
+POST /api/v1/datasets/{ds}/documents/stop {"document_ids":["<doc>"]}
+    -> success, status flips to STOPPING, container CPU still ~100% >=1 min later
+DELETE /api/v1/datasets/{ds}/documents {"ids":[...]} -> {"deleted":0}
+docker restart <> -> CPU back to ~100% within ~5 s (ingestion_task RUNNING replayed)
+UPDATE document SET status='4' -> no effect after restart
+UPDATE ingestion_task SET status='FAILED' WHERE status='RUNNING' -> CPU drops to ~0.2%
+13 historical documents observed in RUNNING status (status=1), oldest 2026-12-10
+```

@@ -37,6 +37,10 @@ Engineering University, Zhengzhou, China.
 | [23_QpidProton_pn_do_init](23_QpidProton_pn_do_init/advisory.md) | Apache Qpid Proton — SASL-INIT handling (`pn_do_init()`) |
 | [24_HTSlib_bgzf_index_load_hfile](24_HTSlib_bgzf_index_load_hfile/advisory.md) | HTSlib — `bgzf_index_load_hfile()` |
 | [25_FFmpeg_VVC_sh_slice_address](25_FFmpeg_VVC_sh_slice_address/advisory.md) | FFmpeg — VVC decoder (`sh_slice_address()`) |
+| [27_RAGFlow_xlsx_unzip_nolimit](27_RAGFlow_xlsx_unzip_nolimit/advisory.md) | RAGFlow — XLSX parser (`excelize.OpenReader`) decompression limits |
+| [28_RAGFlow_docx_cpu_starvation](28_RAGFlow_docx_cpu_starvation/advisory.md) | RAGFlow — document ingestion worker (DOCX/text chunking pipeline) |
+| [29_QAnything_noauth_api_takeover](29_QAnything_noauth_api_takeover/advisory.md) | QAnything — knowledge base API (29 routes, missing authentication) |
+| [30_jbig2dec_symbol_dict_unbounded_alloc](30_jbig2dec_symbol_dict_unbounded_alloc/advisory.md) | jbig2dec — JBIG2 symbol dictionary (`SDNUMNEWSYMS`) |
 | [32_llama2c_checkpoint_config](32_llama2c_checkpoint_config/advisory.md) | karpathy/llama2.c — unchecked checkpoint `Config` fields (CWE-369/125/787) |
 | [33_chatglm_cpp_proto_size](33_chatglm_cpp_proto_size/advisory.md) | li-plus/chatglm.cpp — unchecked `proto_size` in model loader (CWE-125) |
 | [34_whisper_cpp_hparams_divzero](34_whisper_cpp_hparams_divzero/advisory.md) | ggml-org/whisper.cpp — unchecked `n_audio_head` in model hparams → division by zero (CWE-369) |

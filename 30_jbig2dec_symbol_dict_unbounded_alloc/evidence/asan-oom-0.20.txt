@@ -1,0 +1,42 @@
+# jbig2dec 0.20 ASan result for the 54-byte SDNUMNEWSYMS sample
+
+Build: clang ASan libFuzzer harness on jbig2dec 0.20; sample `poc_020_54b.jbig2` (54 bytes).
+
+```
+==ERROR: libFuzzer: out-of-memory (malloc(3221227456))
+    #8 jbig2_decode_symbol_dict  jbig2_symbol_dict.c:289:30
+    #9 jbig2_symbol_dictionary   jbig2_symbol_dict.c:1062:31
+   #10 jbig2_data_in             jbig2.c:412:20
+```
+
+Requested allocation: 805,306,864 * 4 = 3,221,227,456 bytes (~3.2 GB).
+Line 289 in 0.20 corresponds to master line 299.
+
+# Master measurement for the 599-byte sample
+
+Master `27817ff` (2026-10-13), plain `-O2` runner, `poc_master_599b.jbig2`:
+
+```
+requests: SDNEWSYMWIDTHS 11,878,268,932 B + glyphs 23,756,537,864 B
+peak RSS: 11,526,272 KB (11.0 GB)
+result:   SIGKILL (signal 9) after 27.6 s
+amplification: 11.0 GB / 599 B ~= 1.97e7
+```
+
+# Ghostscript 10.02.1 + libjbig2dec 0.20 (`poc_020_54b.pdf`, 733 B)
+
+```
+failed to allocate symbol widths (805306864)
+image decoding aborted; peak RSS 24 MB (gs allocator rejects the request)
+```
+
+# Maintainer patch regression (2026-12-15, Bugzilla 710241 attachment 29307)
+
+master + `JBIG2_MAX_DICT_SYMBOLS 65535U` and the four related checks:
+
+```
+54B  -> FATAL: symbol dictionary exceeds limit of 65535 symbols (805306864 new, 1 exported)
+599B -> FATAL: symbol dictionary exceeds limit of 65535 symbols (2969567233 new, 1 exported)
+```
+
+Both return cleanly instead of allocating / running to OOM.

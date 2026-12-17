@@ -42,6 +42,7 @@ Engineering University, Zhengzhou, China.
 | [34_whisper_cpp_hparams_divzero](34_whisper_cpp_hparams_divzero/advisory.md) | ggml-org/whisper.cpp — unchecked `n_audio_head` in model hparams → division by zero (CWE-369) |
 | [35_distributed_llama_nsockets_null_write](35_distributed_llama_nsockets_null_write/advisory.md) | b4rtaz/distributed-llama — unauthenticated worker `nSockets=0` NULL pointer dereference/write (CWE-476/787) |
 | [36_distributed_diffusion_llm_nsockets_null](36_distributed_diffusion_llm_nsockets_null/advisory.md) | b4rtaz/distributed-diffusion-llm — unauthenticated worker `nSockets=0` NULL pointer dereference (CWE-476/787) |
+| [37_fluxgate_deep_json_stack_overflow](37_fluxgate_deep_json_stack_overflow/advisory.md) | Frank1E666/fluxgate — unauthenticated deeply nested JSON causes unbounded recursion and stack exhaustion in admin config parser (CWE-674/306) |
 
 Folders are named `NN_Project_VulnerableFunction`. The numbering is not
 contiguous; a number without a folder has no published advisory.

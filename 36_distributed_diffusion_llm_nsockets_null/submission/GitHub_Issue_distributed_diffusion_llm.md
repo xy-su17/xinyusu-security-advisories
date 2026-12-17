@@ -1,3 +1,5 @@
+Status: NOT SUBMITTED — deferred by operator decision on 2026-12-17. Draft retained for future use.
+
 Title: [Security] Unauthenticated `nSockets=0` handshake crashes worker via NULL pointer dereference in `NnNetwork::serve()`
 
 Body:

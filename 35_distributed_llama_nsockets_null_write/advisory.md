@@ -3,7 +3,7 @@
 **Date:** 2026-12-16
 **Target:** b4rtaz/distributed-llama, `src/nn/nn-network.cpp` (`NnNetwork::serve`), current `main` at commit `2c00f656d988` (2026-12-10)
 **Reporter:** Xinyu.Su — Information Engineering University, Zhengzhou, China (xinyu.su@zut.edu.cn)
-**Status:** New. Upstream unfixed at the time of testing (2026-12-16). No matching CVE/GHSA or upstream issue found.
+**Status:** Reported upstream as issue #308 (2026-12-16). Maintainer confirmed and fixed in commit `88e1cf3435a97c66472089afb5a2ba88f8144ea9` (2026-12-16): `if (nSockets == 0 || nodeIndex >= nSockets) throw NnTransferSocketException(...)`. Issue closed as completed. Vulnerable versions: all commits before `88e1cf3435a9` (reproduced on `2c00f656d988`). Submitted to VulDB on 2026-12-17 (CVE request pending); not submitted to MITRE to avoid duplicate IDs. No matching CVE/GHSA found.
 
 ---
 

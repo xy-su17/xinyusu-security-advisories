@@ -1,6 +1,6 @@
 # MITRE CVE Services 请求表单填写（b4rtaz/distributed-diffusion-llm）
 
-说明：与序号 32-35 同一套 CVE Services 请求表单。本条是**远程未认证 DoS**，CVSS 7.5(High)。这是一个与 `distributed-llama` 完全不同的仓库/产品（同作者、不同源码树、不同入口函数），需独立报送并申请独立 CVE。提交后 MITRE 预分配编号填在页面顶部。
+说明：本条为**远程未认证 DoS**，CVSS 7.5(High)，与 `distributed-llama` 是不同仓库/产品，需独立报送。**当前状态：用户已明确暂不提交（2026-12-17）；以下仅为预填草稿，MITRE/VulDB 均未提交。** 后续如恢复报送，提交后 MITRE 预分配编号填在页面顶部。
 
 ---
 

@@ -3,7 +3,7 @@
 **Date:** 2026-12-16
 **Target:** b4rtaz/distributed-diffusion-llm, `src/nn/nn-network.cpp` (`NnNetwork::serve`), `main` at commit `208a14463dfe7ac9b049269170445d48d67c3884` (2026-11-01)
 **Reporter:** Xinyu.Su — Information Engineering University, Zhengzhou, China (xinyu.su@zut.edu.cn)
-**Status:** New. Upstream unfixed at time of testing (2026-12-16). No issue, CVE, or GHSA matching this handshake fault found in this repository.
+**Status:** Upstream unfixed at time of testing (2026-12-16). No issue, CVE, or GHSA matching this handshake fault found in this repository. Per operator decision, submission is deferred; no issue, MITRE/VulDB request or other public disclosure has been filed. The advisory is retained in the public advisory repository for reference only.
 
 ---
 
@@ -139,5 +139,6 @@ length, to avoid unbounded allocation / blocking reads.
   `runDiffusionGemmaWorker()`, and the vulnerable line numbers differ
   (`:313`/`:285` here vs `:438`/`:314` there). It is a distinct affected
   codebase with its own upstream and its own fix, and warrants its own CVE.
-* Suggested disclosure: upstream GitHub issue + MITRE CNA of Last Resort CVE
-  request; the PoC and the two evidence logs are the public references.
+* Disclosure status: deferred by operator decision. The PoC and the two
+  evidence logs are retained as public references, but no upstream issue or CVE
+  request has been submitted.

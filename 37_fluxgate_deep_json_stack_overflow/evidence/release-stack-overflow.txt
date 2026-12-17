@@ -1,0 +1,30 @@
+Release reproduction record — Frank1E666/fluxgate seq37
+Date: 2026-12-17
+Environment: Linux x86-64, GCC 13.3.0, CMake 3.28.3
+Commit: e932f9a064097fd02368dfe13b4dee0a24435558
+Build: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build -j$(nproc)
+
+Command:
+  FG_SERVER=/root/cnvd-work/fluxgate/build/fluxgate_server \
+    python3 /root/fg_json_stack_poc.py 20000
+
+Result:
+  {'depth': 20000, 'body_bytes': 40001, 'response_head': '',
+   'returncode': -11, 'log': '/tmp/fg_json_depth_20000.log'}
+
+Interpretation:
+  - subprocess return code -11 == SIGSEGV (shell status 139)
+  - no HTTP response from the admin endpoint
+  - a preceding GET /healthz returned 200 OK, confirming the process was alive
+    before the malicious request
+
+Auth-bypass confirmation (same commit/build):
+  FG_CONFIG=config/fluxgate.enterprise.json \
+    python3 /root/fg_json_stack_poc.py 20000
+
+  {'depth': 20000, 'body_bytes': 40001, 'response_head': '',
+   'returncode': -11, 'log': '/tmp/fg_json_depth_20000.log'}
+
+  config/fluxgate.enterprise.json sets governance.require_api_key_auth = true,
+  but POST /admin/v1/config is dispatched before AuthenticateAndAdmit(), so the
+  request still reaches the vulnerable parser and crashes the process.

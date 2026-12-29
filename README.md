@@ -48,6 +48,8 @@ Engineering University, Zhengzhou, China.
 | [35_distributed_llama_nsockets_null_write](35_distributed_llama_nsockets_null_write/advisory.md) | b4rtaz/distributed-llama — unauthenticated worker `nSockets=0` NULL pointer dereference/write (CWE-476/787) |
 | [36_distributed_diffusion_llm_nsockets_null](36_distributed_diffusion_llm_nsockets_null/advisory.md) | b4rtaz/distributed-diffusion-llm — unauthenticated worker `nSockets=0` NULL pointer dereference (CWE-476/787) |
 | [37_fluxgate_deep_json_stack_overflow](37_fluxgate_deep_json_stack_overflow/advisory.md) | Frank1E666/fluxgate — unauthenticated deeply nested JSON causes unbounded recursion and stack exhaustion in admin config parser (CWE-674/306) |
+| [38_whisper_cpp_load_exit1](38_whisper_cpp_load_exit1/advisory.md) | ggml-org/whisper.cpp 1.9.6 — unauthenticated arbitrary local file load in `/load` terminates server via `exit(1)` (CWE-73/754/306) |
+| [39_whisper_cpp_temperature_inc_oom](39_whisper_cpp_temperature_inc_oom/advisory.md) | ggml-org/whisper.cpp 1.9.6 — tiny `temperature_inc` unbounded loop and permanent inference mutex lock (CWE-835/400/306) |
 
 Folders are named `NN_Project_VulnerableFunction`. The numbering is not
 contiguous; a number without a folder has no published advisory.

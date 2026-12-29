@@ -1,0 +1,34 @@
+=== W-01: /load arbitrary local file -> exit(1) ===
+server pid=4193909 alive=True
+load good: rc=0 stdout='Load was successful!\nHTTP_CODE=200\n' stderr=''
+load /etc/hosts: rc=52 stdout='\nHTTP_CODE=000\n' stderr='curl: (52) Empty reply from server\n'
+after attack poll=1
+health after: rc=7 stdout='\nHTTP_CODE=000\n' stderr="curl: (7) Failed to connect to 127.0.0.1 port 18081 after 0 ms: Couldn't connect to server\n"
+--- server log tail ---
+el size    =    0.00 MB
+whisper_model_load: WARN no tensors loaded from model file - assuming empty model for testing
+whisper_backend_init_gpu: device 0: CPU (type: 0)
+whisper_backend_init_gpu: no GPU found
+whisper_init_state: kv self size  =    3.15 MB
+whisper_init_state: kv cross size =    9.44 MB
+whisper_init_state: kv pad  size  =    2.36 MB
+whisper_init_state: compute buffer (conv)   =   13.21 MB
+whisper_init_state: compute buffer (encode) =   17.72 MB
+whisper_init_state: compute buffer (cross)  =    3.89 MB
+whisper_init_state: compute buffer (decode) =   95.91 MB
+whisper_init_from_file_with_params_no_state: loading model from '/etc/hosts'
+whisper_init_with_params_no_state: use gpu    = 1
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 1
+whisper_init_with_params_no_state: backends   = 1
+whisper_model_load: loading model
+whisper_model_load: invalid model data (bad magic)
+whisper_init_with_params_no_state: failed to load model
+error: model init  failed, no model loaded must exit
+
+whisper server listening at http://127.0.0.1:18081
+
+
+

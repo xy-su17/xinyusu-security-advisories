@@ -1,0 +1,26 @@
+=== W-02: temperature_inc tiny positive -> unbounded loop / mutex lock ===
+server pid=4193957 alive=True
+baseline inference: rc=0 stdout='{"text":""}\nHTTP_CODE=200\n' stderr=''
+rss before=85296 kB
+attack inference: rc=28 stdout='\nHTTP_CODE=000\n' stderr='curl: (28) Operation timed out after 8002 milliseconds with 0 bytes received\n'
+poll after attack=None rss=2881152 kB
+health during lock: rc=0 stdout='{"status":"ok"}\nHTTP_CODE=200\n' stderr=''
+load during lock: rc=28 stdout='\nHTTP_CODE=000\n' stderr='curl: (28) Operation timed out after 5002 milliseconds with 0 bytes received\n'
+inference during lock: rc=28 stdout='\nHTTP_CODE=000\n' stderr='curl: (28) Operation timed out after 5002 milliseconds with 0 bytes received\n'
+poll final=None rss=4587740 kB
+--- server log tail ---
+ncode) =   17.72 MB
+whisper_init_state: compute buffer (cross)  =    3.89 MB
+whisper_init_state: compute buffer (decode) =   95.91 MB
+
+system_info: n_threads = 4 / 16 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'jfk.wav' (176000 samples, 11.0 sec), 4 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 4 / 16 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | OPENMP = 1 | REPACK = 1 | 
+
+operator(): processing 'jfk.wav' (176000 samples, 11.0 sec), 4 threads, 1 processors, lang = en, task = transcribe, timestamps = 1 ...
+
+
+

@@ -52,6 +52,7 @@ Engineering University, Zhengzhou, China.
 | [39_whisper_cpp_temperature_inc_oom](39_whisper_cpp_temperature_inc_oom/advisory.md) | ggml-org/whisper.cpp 1.9.6 — tiny `temperature_inc` unbounded loop and permanent inference mutex lock (CWE-835/400/306) |
 | [40_distributed_llama_http_content_length_oom](40_distributed_llama_http_content_length_oom/advisory.md) | b4rtaz/distributed-llama — unauthenticated HTTP `Content-Length` header causes unbounded `std::vector<char>` allocation and process termination in the API server (CWE-770/248) |
 | [41_distributed_llama_worker_unbounded_alloc](41_distributed_llama_worker_unbounded_alloc/advisory.md) | b4rtaz/distributed-llama — unauthenticated worker protocol wire counts (`nSockets`, `hostLen`, `nPipes`, …) lack upper bounds, causing `std::bad_alloc` termination (CWE-770) |
+| [42_distributed_llama_worker_config_heap_overflow](42_distributed_llama_worker_config_heap_overflow/advisory.md) | b4rtaz/distributed-llama — unauthenticated worker config accepts inconsistent `NnSize3D` sizes, causing remote heap buffer overflow (CWE-787/122) |
 
 Folders are named `NN_Project_VulnerableFunction`. The numbering is not
 contiguous; a number without a folder has no published advisory.

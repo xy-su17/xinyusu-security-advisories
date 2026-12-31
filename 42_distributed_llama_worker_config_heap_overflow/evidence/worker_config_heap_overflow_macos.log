@@ -1,0 +1,32 @@
+# Control vs overflow runs (macOS x86-64, main a92737f, default build + -O1 -g)
+# driver: ./dllama worker --port <p>; poc_fakeroot_sync_overflow.py <p> <pipe_nBytes> <transferBytes>
+# transferBytes = getBytes(F_32, size.x) = 4*size.x
+=== control(pipe nBytes=4096, x=1024, 4096 B sync)
+  client rc=0 
+  worker: ALIVE
+=== overflow(pipe nBytes=64, x=1024, 4096 B sync)
+  client rc=0 
+  worker: DIED rc=-11 (signal 11)
+  worker stdout tail: 
+=== overflow(pipe nBytes=64, x=32, 128 B sync)
+  client rc=0 
+  worker: DIED rc=-11 (signal 11)
+  worker stdout tail: 
+
+# crash report excerpts
+--- dllama-2026-12-31-103650.ips SIGSEGV EXC_BAD_ACCESS
+    dllama NnSocket::readMany(std::__1::vector<std::__1::unique_ptr<NnSocket, std::__1::default_delete<NnSocket>>, std::__1::allocator<std::__1::unique_ptr<NnSocket, std::__1::default_delete<NnSocket>>>> const&, unsigned int, NnSocketIo*)::$_1::operator()(NnSocket&, NnSocketIo const&) const
+    dllama void NnSocket::transferMany<NnSocket::readMany(std::__1::vector<std::__1::unique_ptr<NnSocket, std::__1::default_delete<NnSocket>>, std::__1::allocator<std::__1::unique_ptr<NnSocket, std::__1::default_delete<NnSocket>>>> const&, unsigned int, NnSocketIo*)::$_1>(std::__1::vector<std::__1::unique_ptr<NnSocket, std::__1::default_delete<NnSocket>>, std::__1::allocator<std::__1::unique_ptr<NnSocket, std::__1::default_delete<NnSocket>>>> const&, unsigned int, NnSocketIo*, NnSocket::readMany(std::__1::vector<std::__1::unique_ptr<NnSocket, std::__1::default_delete<NnSocket>>, std::__1::allocator<std::__1::unique_ptr<NnSocket, std::__1::default_delete<NnSocket>>>> const&, unsigned int, NnSocketIo*)::$_1)
+    dllama syncWithRoot(NnNetwork*, unsigned char, unsigned char*, unsigned long, unsigned int, unsigned int)
+    dllama NnNetworkNodeSynchronizer::sync(unsigned int, unsigned int, unsigned int)
+    dllama executorThreadHandler(void*)
+    dllama NnExecutor::forward()
+    dllama runWorkerApp(AppCliArgs*)
+    dllama main
+    dyld start
+--- dllama-2026-12-31-103654.ips SIGSEGV EXC_BAD_ACCESS
+    dllama std::__1::default_delete<NnDevice>::operator()(NnDevice*) const
+    dllama std::__1::__vector_base<NnExecutorDevice, std::__1::allocator<NnExecutorDevice>>::~__vector_base()
+    dllama runWorkerApp(AppCliArgs*)
+    dllama main
+    dyld start

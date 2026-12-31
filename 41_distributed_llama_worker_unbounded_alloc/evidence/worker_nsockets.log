@@ -1,0 +1,5 @@
+Listening on 0.0.0.0:19992...
+⭕ The root node has connected
+⭕ nNodes: -2
+⭕ NodeIndex: 0
+🚨 Critical error: std::bad_alloc

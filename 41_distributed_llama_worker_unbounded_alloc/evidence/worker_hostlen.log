@@ -1,0 +1,7 @@
+Listening on 0.0.0.0:19993...
+⭕ The root node has connected
+⭕ nNodes: 1
+⭕ NodeIndex: 0
+⭕ Socket[0]: accepted root node
+⭕ Network is closed
+🚨 Critical error: std::bad_alloc
